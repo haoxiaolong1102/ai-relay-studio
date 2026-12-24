@@ -1,45 +1,20 @@
-# ⚡ AI 接力台 (AI Relay Studio)
+# 合流 AI 接力台 · AI Relay Studio
 
-**Claude 额度用光了、项目做到一半怎么办？**  
-把同一个工程像接力棒一样在 **Claude Code、Gemini (Antigravity)、OpenAI Codex、豆包工作台、DeepSeek** 五家工具之间一键接力：**零上下文断档、零重复消耗 Token、单写锁防覆盖、自动快照与 Git 隔离分支**。
+**中文** · [English](README.en.md) · [合流官网 heliuai.com](https://heliuai.com/?utm_source=github&utm_medium=readme&utm_campaign=ai_relay_studio) · [查看桌面安装包](https://heliuai.com/toolkit/ai-relay-studio?utm_source=github&utm_medium=readme&utm_campaign=ai_relay_studio)
 
----
+**项目写到一半，换个 AI 接着做。** 在 Mac 上把下一步任务、文件变更和交接记录整理到一起。换工具时，先看一眼要交出去的内容。回来时，检查这一轮实际改了什么。
 
-## 💡 为什么要做这个工具？（真实痛点）
+适合在 Codex、Claude Code、Antigravity、豆包和 DeepSeek 之间切换的独立开发者与小团队。接力台提供 SwiftUI 桌面窗口、菜单栏入口和命令行。
 
-平时同时跑好几个项目时，最崩溃的瞬间就是：**Claude 额度突然到期了，充值额度也见底了，但手头的项目才做到一半。**
+## 选择安装方式
 
-以前切到 **Gemini (Antigravity)**、**Codex**、**豆包** 或 **DeepSeek** 接着干时，总会遇到两个大坑：
-1. **换过去断档**：新的 AI 根本不知道前因后果，你得重新花大把 Token 让它读整个项目、重新解释做到哪一步了。
-2. **切回来又断档**：等你在别的工具改完、Claude 额度恢复再回来时，Claude 又懵了——还得再消耗一遍 Token 让它重新了解进度，甚至两边同时改文件互相覆盖、把代码改乱。
+| 你想怎么用 | 从这里开始 |
+| --- | --- |
+| 直接安装 | [合流工具台下载页](https://heliuai.com/toolkit/ai-relay-studio?utm_source=github&utm_medium=readme&utm_campaign=ai_relay_studio)提供网站版安装包，下载需登录。版本与适用系统以该页为准。 |
+| 查看、修改或自行构建源码 | 本仓库的桌面构建面向 macOS 13 及以上。准备好 Git、`/usr/bin/python3` 和 Xcode Command Line Tools 中的 Swift 编译器。 |
 
-**「AI 接力台」就是为了彻底解决这个断档问题而生的原生 macOS 桌面小软件：**
-- **一键传棒，自动带走上下文**：点一下要接手的 AI，软件自动把「工程结构 + 上一轮刚改了哪些文件 + 下一步任务 (`docs/STATE.md`) + 交接记录 (`BATON.md`)」打包好（支持一键复制到剪贴板直接粘贴，或后台自动调用 CLI / API 接着跑）。
-- **同一时间只有一个在写**：交出期间，Claude Code 在该工程下被钩子自动限制为只读，素材目录（`raw/`）自动上系统级只读锁。
-- **无痕 Git 隔离分支 + 快照兜底**：接手的 AI 改了什么，交回时用临时索引单独存到 `relay/<工具>/<时间>` 分支，**完全不动你当前的分支和工作区**；每次交出/交回前自动拍快照，随时可一键还原对比。
+以下操作针对仓库源码。安装前可以先读 [安装脚本](install.sh) 和 [构建脚本](menubar/build.sh)。
 
----
-
-## ✨ 核心特性（桌面增强版 v1.0）
-
-- 🖥 **原生 macOS 桌面应用（SwiftUI）**：独立左右分栏主窗口 + 程序坞（Dock）图标 + 顶部菜单栏快捷入口，告别黑框终端弹窗。
-- 🤖 **五大模型全打通（海外 3 家 + 国内 2 家）**：
-  - **Claude Code**：主力持棒 + `PreToolUse` / `PostToolUse` / `Stop` 钩子自动记录与只读保护。
-  - **Google Antigravity (Gemini)**：支持手动开工（自动拍快照+复制上下文）与 `agy` 命令行后台无人值守分段执行。
-  - **OpenAI Codex**：支持 Codex CLI 无人值守分段执行并自动跑单元测试，也支持手动开工。
-  - **豆包工作台 (Doubao)**：支持「一键带上下文唤醒豆包工作台（免配 Key，过去直接 `Cmd+V`）」与火山方舟 API 后台自动改代码。
-  - **DeepSeek (深度求索)**：支持「一键带上下文唤醒 DeepSeek（免配 Key）」与 `deepseek-chat` / `deepseek-reasoner` API 后台自动改代码。
-- 📂 **一键导入工程**：点击「添加工程」选择任意文件夹，自动补齐 `.gitignore`、自动生成 `docs/STATE.md`、自动注入 Claude 钩子，零手动配置。
-- 📝 **内置任务编辑器与实时控制台**：在窗口内直接编辑保存下一步任务（`docs/STATE.md`），实时查看快照与执行日志。
-
----
-
-## 🚀 快速安装与使用
-
-### 环境要求
-- macOS 13 及以上（使用系统自带 `/usr/bin/python3` 与 `/usr/bin/swiftc`，**零第三方依赖**，无需 `pip install` 或 `npm install`）。
-
-### 一键安装
 ```bash
 git clone https://github.com/haoxiaolong1102/ai-relay-studio.git
 cd ai-relay-studio
@@ -47,28 +22,69 @@ sh install.sh
 open "$HOME/Applications/Relay.app"
 ```
 
-### 常用命令行（也可完全在桌面界面点按钮操作）
-| 操作 | 桌面界面 | 命令行 |
-|---|---|---|
-| 一键带上下文去豆包工作台 | 点击「一键带上下文去豆包工作台」 | `relay open --project <代号> --tool doubao` |
-| 一键带上下文去 DeepSeek | 点击「一键带上下文去 DeepSeek」 | `relay open --project <代号> --tool deepseek` |
-| 交给 Antigravity (Gemini) | 点击「到 Antigravity 手动开工」或「agy 后台跑」 | `relay open --project <代号> --tool antigravity` / `relay handoff --project <代号> --to antigravity` |
-| 交给 Codex 自动接着做 | 点击「让 Codex 后台自动接着做」 | `relay handoff --project <代号> --to codex` |
-| 收工并交回 Claude | 点击右上角「收工 / 交回 Claude」 | `relay takeback --project <代号>` |
-| 运行 113 项自测 | — | `/usr/bin/python3 -m unittest discover -s tests -q` |
+脚本会生成本地配置、安装 Claude Code 的接力脚本和两个技能，并在 Swift 编译器可用时构建桌面应用。请保留克隆目录，应用和脚本会引用它的路径。需要迁移时，在新位置重新运行安装脚本并检查项目钩子。
 
----
+## 第一次接力，先试一个小任务
 
-## ❤️ 觉得好用？打赏支持
+假设你在用 Codex 做导出功能，想请另一个工具检查空文件名的处理。
 
-这个工具是从我自己在多模型切换时的真实痛点里打磨出来的，完全开源免费分享给大家，同时也会同步上架到我的网站 **合流（[heliuai.com](https://heliuai.com)）**。  
-如果它真的帮到了你、帮你省下了时间和 Token，欢迎给仓库点个 **Star ⭐️**，也可以在软件内点击 **「打赏支持」** 或直接微信扫码任意金额赞赏（哪怕几毛、一块钱，都是向我证明这个东西确实好用、确实帮到了大家！）：
+1. **添加工程。** 点击「添加工程」，先选一个有备份的测试项目。桌面版新导入的工程默认由 Codex 接手。
+2. **写好下一步。** 在任务区输入下面这段话，点击「保存任务 (STATE.md)」。它会写入工程的 `docs/STATE.md`。
+3. **把问题交出去。** 停止原工具的写入，核对选中的对话，点「一键带此对话去 DeepSeek」。在发送前检查剪贴板内容，确认没有密钥、客户资料或不应分享的代码，再用 `⌘ V` 粘贴。手动模式无需给接力台配置 API 密钥。
+4. **收工。** 检查对方的建议和实际文件差异，运行测试，点击「收工 / 交回 Codex」。确认接力状态后再开始下一轮。
+
+```text
+已完成：导出按钮能生成 CSV。
+待确认：文件名为空时，是否会覆盖已有文件？
+本轮范围：先列出两个边界用例和预期结果，暂不改代码。
+```
+
+## 手动与自动模式
+
+| 工具 | 使用方式 |
+| --- | --- |
+| Codex | 可作为主力工具。也可以从 Gemini 带回进展，或在其他工具为主力时通过 Codex CLI 自动执行。 |
+| Antigravity（Gemini） | 手动带入任务，或配置 agy 命令行工具后分段执行。 |
+| 豆包工作台、DeepSeek | 手动复制到对话窗口。自动修改工程文件需要另行配置对应的 API。 |
+| Claude Code | 通过项目钩子记录交接、限制非持棒期间的写入。安装脚本还会提供交出和收回技能。 |
+
+自动执行前，请核对 [示例配置](config/projects.example.json) 中的可执行文件路径、模型、权限和测试命令，并按本机环境填写 `config/projects.json`。桌面导入的工程默认没有测试命令，可设置 `test_cmd`。使用第三方工具可能需要独立账号，也可能产生费用。
+
+## 命令行速查
+
+在仓库根目录运行。先查看工程代号。下表中的 `demo` 需要换成自己的代号，配置样例中的工程路径只是占位符。一次选一个目标，收回后再交给下一个工具。
+
+```bash
+/usr/bin/python3 bin/relay status
+```
+
+| 操作 | 命令 |
+| --- | --- |
+| 手动交给豆包 | `/usr/bin/python3 bin/relay open --project demo --tool doubao` |
+| 手动交给 DeepSeek | `/usr/bin/python3 bin/relay open --project demo --tool deepseek` |
+| 手动交给 Antigravity | `/usr/bin/python3 bin/relay open --project demo --tool antigravity` |
+| 后台交给 Antigravity | `/usr/bin/python3 bin/relay handoff --project demo --to antigravity` |
+| 后台交给 Codex（当前主力需为其他工具） | `/usr/bin/python3 bin/relay handoff --project demo --to codex` |
+| 交回当前工程的主力工具 | `/usr/bin/python3 bin/relay takeback --project demo` |
+| 运行接力台自身测试 | `/usr/bin/python3 -m unittest discover -s tests -q` |
+
+## 文件、隐私与恢复
+
+- **导入会写入工程。** 应用会尝试初始化 Git、补充 `.gitignore`、创建 `raw/` 和缺失的 `docs/STATE.md`，并在项目尚无钩子时尝试添加 Claude Code 配置。若已有钩子，或只用命令行，请检查并按需手动合并 `config/claude-hooks.json` 的 `hooks` 到项目的 `.claude/settings.json`。
+- **交接有范围。** `docs/relay/BATON.md` 保存交接信息。Git 工程需忽略 `docs/relay/`。交接内容可能包含本机路径、文件内容和所选对话片段。自动模式可能将这些内容发送给外部服务并直接修改文件。保管好本地配置中的密钥，提交前检查差异。
+- **写入保护有边界。** 接力台记录谁在操作。启用且正确配置的 Claude Code 钩子可以拦截部分写入，但无法拦住所有编辑器。请先暂停其他工具。接力过程中配置的素材目录可能被设为只读。
+- **先检查，再合并。** 交出和收回时会拍摄快照。默认快照位置为 `~/ai-relay-snapshots`。启用 Git 隔离提交后，收回时可将改动保存到本地 `relay/<工具>/<时间>` 分支，默认不推送。接手工具仍可直接改动工作区，重要文件请另外备份。
+
+## 找人一起完成下一步
+
+一个人能把功能写出来，发布时还缺设计或演示视频？到 [合流社群](https://heliuai.com/community?utm_source=github&utm_medium=readme&utm_campaign=ai_relay_studio) 说说你已经完成了什么、希望谁来帮哪一步。分享前记得删去项目里的私密信息。
+
+## 支持与许可
+
+如果这个项目帮到了你，欢迎点亮 Star，或通过应用内「打赏支持」和下方微信二维码自愿赞赏。
 
 <p align="center">
-  <img src="menubar/donate_qr.png" width="300" alt="微信赞赏支持 Eason晓龙" />
+  <img src="menubar/donate_qr.png" width="210" alt="微信赞赏支持 Eason晓龙" />
 </p>
 
----
-
-## 📄 许可证
-MIT License（见 [LICENSE](LICENSE)）。基于 [ai-relay](https://github.com/fatrabbit29/ai-relay) 核心底座升级构建。
+基于 [fatrabbit29/ai-relay](https://github.com/fatrabbit29/ai-relay) 开发。采用 [MIT 许可证](LICENSE)。
